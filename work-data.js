@@ -27,9 +27,9 @@ const WORKS = [
     text: "Somewhere around",
     info: [] },
 
-  { id: "d15", desk: "Desktop 15", title: "Wedding", year: "", tags: "Home", img: "img/work/d15.jpg", pos: "0% 0%",
+  { id: "d15", desk: "Desktop 15", title: "Wedding", year: "2025", tags: "Home", img: "img/work/d15.jpg", pos: "0% 0%",
     text: "First attempt on analogue camera, capturing few moments from own sisters wedding.",
-    info: [] },
+    info: ["July 2025", "Shot on MINOLTA70"] },
 
   { id: "d04", desk: "Desktop 4", title: "Mutka", year: "2026", tags: "Creative direction", img: "img/work/d04.jpg",
     text: "Creative direction and product photography for Mutka, a Tussar woven design project by Alma Rachel Ipe, Amrit Parayangattil and Ima PS. Through these photographs, I focus on the fabric's texture, weave, natural character and the way it falls and catches light. The Tussar silk is produced locally in Chintur, Andhra Pradesh. The handwoven fabric was designed to be technically accessible to the artisans who produce the silk. A parallel winding technique gradually blends gendle cotton into pure Tussar, and the fabric finally takes shape as a zero-waste garment.",
@@ -47,11 +47,11 @@ const WORKS = [
     text: "them being prepared for the arena, months before Sankranti. Baby roosters. Inside farm of a well known trainer",
     info: ["Gudiwada , AP", "August 2026", "Shot on CANON 200D"] },
 
-  { id: "d11", desk: "Desktop 11", title: "Bezawada Bazar", year: "", tags: "Markets", img: "img/work/d11.jpg",
+  { id: "d11", desk: "Desktop 11", title: "Bezawada Bazar", year: "2026", tags: "Markets", img: "img/work/d11.jpg",
     text: "Exploring the busy markets of Vijayawada and their vibrance, through the colors, the crowds and the everyday lives that keep them moving.",
-    info: ["Vijayawada", "Shot on SONY A7iv"] },
+    info: ["Vijayawada", "September 2026", "Shot on SONY A7iv"] },
 
-  { id: "d03", desk: "Desktop 3", title: "Portraits", year: "", tags: "", img: "img/work/d03.jpg", pos: "50% 28%",
+  { id: "d03", desk: "Desktop 3", title: "Portraits", year: "2024 – 2026", tags: "", img: "img/work/d03.jpg", pos: "50% 28%",
     text: "Friends at different points of their lives",
     info: [] },
 
