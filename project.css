@@ -1,0 +1,242 @@
+/* Project page.
+   Top: Yuriko Takagi's project-page language (narrow column, title, text in
+   460px columns), on white, with the narrative first.
+   Photos: placed exactly as on her Figma Desktop, scaled to the page.
+   Type: IBM Plex Mono, as on the Works page. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { background: #fff; }
+
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: "IBM Plex Mono", ui-monospace, monospace;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- column for name, title, text ---------- */
+
+.wrap {
+  max-width: 1044px;
+  margin: 0 auto;
+  padding: 40px 20px 0;
+}
+
+/* ---------- name + menu (same as Works) ---------- */
+
+.name {
+  margin: 0 0 8px;
+  font-size: 18px;
+  line-height: 1;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+}
+
+.head ul {
+  display: flex;
+  gap: 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 12px;
+  line-height: 1.4;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.head ul a {
+  display: inline-block;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.head ul a:hover,
+.head ul a:focus-visible,
+.head ul a[aria-current="page"] {
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+/* ---------- title + narrative ---------- */
+
+.intro { margin-top: 64px; }
+
+.p-title {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.summary {
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.summary p {
+  display: inline-block;
+  vertical-align: top;
+  width: 460px;
+  max-width: 100%;
+  margin: 20px 40px 0 0;
+}
+
+.summary p:last-child { margin-right: 0; }
+
+.summary.closing { margin-top: 40px; }
+
+/* ---------- photos ---------- */
+
+.photos { margin-top: 72px; }
+
+.photos img {
+  display: block;
+  background: #f2f2f2;
+  opacity: 0;
+  transition: opacity .25s ease-out;     /* quick fade as it arrives */
+}
+
+.photos img.is-visible { opacity: 1; }
+
+/* her Desktop: positions and sizes are set from the Figma frame in project.js */
+.board {
+  position: relative;
+  width: 100%;
+  margin: 0 auto;
+  container-type: inline-size;
+}
+
+.board img {
+  position: absolute;
+  object-fit: cover;
+}
+
+.board .cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  margin: 0;
+  text-align: center;
+  font-size: calc(var(--cap) * 100cqw / var(--fw));   /* caption size (px at 1440), scaled with the page */
+  line-height: 1.2;
+  white-space: pre-line;
+}
+
+/* phones: stacked rows instead */
+.gallery { display: none; padding: 0 14px; line-height: 0; }
+.gallery figure { margin: 0 0 14px; }
+.gallery .row { display: flex; gap: 10px; align-items: flex-start; }
+.gallery .row > div { min-width: 0; }
+.gallery img { width: 100%; height: auto; }
+.gallery .caption {
+  margin: 4px 0 30px;
+  font-size: 12px;
+  line-height: 1.6;
+  text-align: center;
+  white-space: pre-line;
+}
+
+/* ---------- end of the collection: jackdavison.co.uk "Thumbs" view ---------- */
+
+.finale {
+  position: relative;
+  min-height: 100vh;
+  margin-top: 60px;
+  padding: 40px 40px 110px;
+  overflow: hidden;
+}
+
+/* the last photo, large in the middle, fading back as the thumbnails arrive */
+.ghost {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: min(78vh, calc((100vw - 160px) / var(--ar, 1.5)));
+  width: auto;
+  max-width: calc(100vw - 160px);
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  transition: opacity .9s ease;
+  pointer-events: none;
+}
+
+.finale.in .ghost { opacity: .09; }
+
+.thumbs {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 110px);
+  justify-content: center;          /* the block of thumbnails sits in the middle; the last row starts at its left */
+  column-gap: 15px;
+  row-gap: 46px;
+}
+
+.thumb {
+  width: 110px;
+  height: 110px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .3s ease-out;      /* delay per thumbnail is set in project.js */
+}
+
+.finale.in .thumb { opacity: 1; }
+
+.thumb img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+}
+
+.thumb:hover img,
+.thumb:focus-visible img { opacity: .6; }
+.thumb:focus-visible { outline: 1px solid #000; outline-offset: 4px; }
+
+/* bottom bar, like the video's "Work IV — Close" */
+.pnav {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  font-size: 12px;
+}
+
+.pnav .dash { width: 26px; border-top: 1px solid #000; }
+.pnav a { border-bottom: 1px solid transparent; padding-bottom: 1px; }
+.pnav a:hover, .pnav a:focus-visible { border-bottom-color: currentColor; outline: none; }
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 760px) {
+  .wrap { padding: 20px 14px 0; }
+  .intro { margin-top: 44px; }
+  .summary p { width: 100%; margin-right: 0; }
+  .photos { margin-top: 44px; }
+  .board { display: none; }
+  .gallery { display: block; }
+  .finale { padding: 24px 14px 90px; }
+  .ghost { max-width: calc(100vw - 40px); height: auto; width: calc(100vw - 40px); }
+  .thumbs { grid-template-columns: repeat(4, 1fr); column-gap: 10px; row-gap: 22px; }
+  .thumb { width: 100%; height: auto; aspect-ratio: 1 / 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .photos img, .thumb, .ghost { transition: none; }
+}

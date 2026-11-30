@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dana Soniya</title>
+<meta name="description" content="Photographs by Dana Soniya.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+</head>
+<body class="project">
+
+<div class="wrap">
+  <header class="head">
+    <p class="name"><a href="./">Dana Soniya</a></p>
+    <nav aria-label="Site">
+      <ul>
+        <li><a href="work.html" aria-current="page">Works</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <article class="intro">
+    <h1 class="p-title" id="title"></h1>
+    <div class="summary" id="summary"></div>
+  </article>
+</div>
+
+<!-- photos placed as on her Figma Desktop (wide screens); stacked rows on phones -->
+<main class="photos">
+  <div class="board" id="board"></div>
+  <div class="gallery" id="gallery"></div>
+</main>
+
+<div class="wrap">
+  <!-- date / camera, at the end like Yuriko Takagi's project pages -->
+  <div class="summary closing" id="closing"></div>
+</div>
+
+<!-- end of the collection, as in the jackdavison.co.uk "Thumbs" view:
+     the last photo stays large and fades back, every photo arrives small over it -->
+<section class="finale" id="finale" aria-label="All photographs">
+  <img class="ghost" id="ghost" alt="">
+  <div class="thumbs" id="thumbs"></div>
+  <nav class="pnav" aria-label="Projects">
+    <a href="work.html" class="pnav-back">Back</a>
+    <span class="dash" aria-hidden="true"></span>
+    <a href="#" id="next" class="pnav-next">Next project</a>
+  </nav>
+</section>
+
+<script src="work-data.js"></script>
+<script src="projects-data.js"></script>
+<script src="project.js"></script>
+</body>
+</html>

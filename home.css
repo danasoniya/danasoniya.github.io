@@ -1,0 +1,108 @@
+/* Home intro: full-screen photographs that fade one into the next.
+   Mechanics follow yurikotakagi.com: cover-fit, 0.5s fade, 12s per photo,
+   white name + menu top-left, no dots or arrows, arrow keys step through. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;            /* the home page does not scroll */
+  background: #000;
+}
+
+body {
+  font-family: "Source Sans 3", "Source Sans Pro", system-ui, sans-serif;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #fff;
+}
+
+/* ---------- name + menu ---------- */
+
+.head {
+  position: absolute;
+  top: 40px;
+  left: 40px;
+  z-index: 2;
+  transition: color .5s ease, text-shadow .5s ease;   /* follows the photo's fade */
+}
+
+.name {
+  margin: 0 0 5px;
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.head a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.head ul {
+  display: flex;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 14px;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.head ul a {
+  display: inline-block;
+  padding: 2px 0;
+  border-bottom: 1px solid transparent;
+}
+
+.head ul a:hover,
+.head ul a:focus-visible {
+  border-bottom-color: currentColor;
+  outline: none;
+}
+
+/* home.js picks black or white per photo from what sits under the text.
+   A faint halo in the opposite tone keeps letters readable where the
+   photo changes from light to dark behind them; on even areas it is invisible. */
+.head { text-shadow: 0 0 12px rgba(0, 0, 0, .45); }
+body.tone-dark .head { color: #000; text-shadow: 0 0 12px rgba(255, 255, 255, .55); }
+
+/* ---------- slideshow ---------- */
+
+.slider {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  touch-action: manipulation;          /* no double-tap zoom delay on phones */
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;               /* clicks land on the slider itself */
+}
+
+.slide.is-on { opacity: 1; }
+
+@media (prefers-reduced-motion: reduce) {
+  .slide, .head { transition: none; }
+}
+
+/* ---------- small screens ---------- */
+
+@media (max-width: 600px) {
+  .head { top: 20px; left: 20px; }
+  .name { font-size: 20px; }
+}
