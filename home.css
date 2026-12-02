@@ -25,9 +25,13 @@ body {
   position: absolute;
   top: 40px;
   left: 40px;
+  right: 40px;                 /* the menu line runs to the right corner, where IG sits */
   z-index: 2;
+  pointer-events: none;        /* the empty part of the line still lets clicks reach the photo */
   transition: color .5s ease, text-shadow .5s ease;   /* follows the photo's fade */
 }
+
+.head a { pointer-events: auto; }
 
 .name {
   margin: 0 0 5px;
@@ -65,11 +69,19 @@ body {
   outline: none;
 }
 
+/* Contact | Sketchbook: the one divider; IG at the end of the line, top-right corner */
+.head ul .sep { padding: 2px 0; user-select: none; }   /* same box as the links, so it sits on their line */
+.head ul .ig { margin-left: auto; transition: color .5s ease, text-shadow .5s ease; }
+
 /* home.js picks black or white per photo from what sits under the text.
    A faint halo in the opposite tone keeps letters readable where the
    photo changes from light to dark behind them; on even areas it is invisible. */
 .head { text-shadow: 0 0 12px rgba(0, 0, 0, .45); }
 body.tone-dark .head { color: #000; text-shadow: 0 0 12px rgba(255, 255, 255, .55); }
+
+/* IG sits over another part of the photo, so it gets its own reading (ig-dark) */
+.head ul .ig { color: #fff; text-shadow: 0 0 12px rgba(0, 0, 0, .45); }
+body.ig-dark .head ul .ig { color: #000; text-shadow: 0 0 12px rgba(255, 255, 255, .55); }
 
 /* ---------- slideshow ---------- */
 
@@ -103,6 +115,6 @@ body.tone-dark .head { color: #000; text-shadow: 0 0 12px rgba(255, 255, 255, .5
 /* ---------- small screens ---------- */
 
 @media (max-width: 600px) {
-  .head { top: 20px; left: 20px; }
+  .head { top: 20px; left: 20px; right: 20px; }
   .name { font-size: 20px; }
 }

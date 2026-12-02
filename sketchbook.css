@@ -8,7 +8,8 @@ html, body { background: #fff; }
 body.sketch { color: #111; }
 
 .sketch .head,
-body.sketch.tone-dark .head { color: #111; text-shadow: none; }
+body.sketch.tone-dark .head,
+body.sketch .head ul .ig { color: #111; text-shadow: none; }
 
 .sketch .head ul a[aria-current="page"] { border-bottom-color: currentColor; }
 

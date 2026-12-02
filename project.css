@@ -63,6 +63,10 @@ a { color: inherit; text-decoration: none; }
   outline: none;
 }
 
+/* Contact | Sketchbook: the one divider; IG at the end of the menu line */
+.head ul .sep { padding: 2px 0; user-select: none; }   /* same box as the links, so it sits on their line */
+.head ul .ig { margin-left: auto; }
+
 /* ---------- title + narrative ---------- */
 
 .intro { margin-top: 64px; }

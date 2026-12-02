@@ -56,7 +56,17 @@ const HOLD = 12000;   // ms each photo stays (reference: 12s)
   const pctx = probe.getContext("2d", { willReadFrequently: true });
   const lin = (c) => { c /= 255; return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
 
-  function pickTone(i) {
+  // the box around some text: the name + menu, or IG on its own in the corner
+  function boxOf(els) {
+    const rs = els.map((e) => e.getBoundingClientRect());
+    const l = Math.min(...rs.map((r) => r.left)), t = Math.min(...rs.map((r) => r.top));
+    const R = Math.max(...rs.map((r) => r.right)), B = Math.max(...rs.map((r) => r.bottom));
+    return { left: l, top: t, width: R - l, height: B - t };
+  }
+  const textEls = [head.querySelector(".name"), ...head.querySelectorAll("ul li:not(.ig)")];
+  const igEl = head.querySelector(".ig");
+
+  function pickTone(i, r) {
     if (SLIDES[i].tone) return SLIDES[i].tone;
     const im = imgs[i], iw = im.naturalWidth, ih = im.naturalHeight;
     if (!iw) return "light";
@@ -65,8 +75,8 @@ const HOLD = 12000;   // ms each photo stays (reference: 12s)
     const [px, py] = (getComputedStyle(im).objectPosition || "50% 50%")
       .split(" ").map((v) => (v.endsWith("%") ? parseFloat(v) / 100 : 0.5));
     const ox = (vw - iw * s) * px, oy = (vh - ih * s) * py;
-    const r = head.getBoundingClientRect();
     try {
+      pctx.clearRect(0, 0, PW, PH);
       pctx.drawImage(im, (r.left - ox) / s, (r.top - oy) / s, r.width / s, r.height / s, 0, 0, PW, PH);
       const d = pctx.getImageData(0, 0, PW, PH).data;
       const onBlack = [], onWhite = [];
@@ -85,7 +95,8 @@ const HOLD = 12000;   // ms each photo stays (reference: 12s)
   }
 
   function setTone(i) {
-    document.body.classList.toggle("tone-dark", pickTone(i) === "dark");
+    document.body.classList.toggle("tone-dark", pickTone(i, boxOf(textEls)) === "dark");
+    if (igEl) document.body.classList.toggle("ig-dark", pickTone(i, boxOf([igEl])) === "dark");
   }
 
   function show(i) {
