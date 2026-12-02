@@ -1,0 +1,52 @@
+/* Sketchbook: works like the home intro (full screen, 0.5s fade, 12s per slide,
+   loops, click or arrow keys to move on), but each slide is a row of her Figma frame:
+   two pages shown whole, centred, with white space around them.
+   Loaded after home.css, which gives the header, font and no-scroll page. */
+
+html, body { background: #fff; }
+
+body.sketch { color: #111; }
+
+.sketch .head,
+body.sketch.tone-dark .head { color: #111; text-shadow: none; }
+
+.sketch .head ul a[aria-current="page"] { border-bottom-color: currentColor; }
+
+/* ---------- slides ---------- */
+
+.sb {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.sb-slide {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity .5s ease;
+  pointer-events: none;            /* clicks land on .sb itself */
+}
+
+.sb-slide.is-on { opacity: 1; }
+
+.sb-set {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sb-set img {
+  display: block;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-slide { transition: none; }
+}
